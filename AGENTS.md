@@ -19,7 +19,7 @@ same basics: **add, search, edit and delete**. On first launch the app comes pre
 realistic sample data, so every screen looks alive immediately.
 
 - **Dashboard** (the landing page) — an at-a-glance view of how sales are going: a chart of deals won
-  per month, revenue won per month, a feed of recent activity, and a list of upcoming and overdue
+  per month, revenue won per month, a win-rate summary (won ÷ (won + lost)), a feed of recent activity, and a list of upcoming and overdue
   follow-ups. The dashboard should also include a way to visualilze pipeline including expected revenue
   based on probability of close
 - **Organizations** — the companies you do business with. A searchable table to add, edit and remove
