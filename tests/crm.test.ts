@@ -317,4 +317,27 @@ describe("Dashboard", () => {
     expect(dash.summary.wonDeals).toBe(repo.listDeals(undefined, "Won").length);
     expect(dash.recentActivities.length).toBeGreaterThan(0);
   });
+
+  it("computes win rate from won and lost deals", () => {
+    const repo = makeInMemoryRepo();
+    // Cross-check against the independent list endpoints, not the summary itself.
+    const won = repo.listDeals(undefined, "Won").length;
+    const lost = repo.listDeals(undefined, "Lost").length;
+    expect(won + lost).toBeGreaterThan(0);
+    const winRate = repo.dashboard().summary.winRate;
+    expect(winRate).toBe(Math.round((won / (won + lost)) * 100));
+    expect(winRate).toBeGreaterThanOrEqual(0);
+    expect(winRate).toBeLessThanOrEqual(100);
+  });
+
+  it("returns null win rate when there are no closed deals", () => {
+    const repo = makeInMemoryRepo(); // fresh disposable in-memory DB
+    for (const d of repo.listDeals()) {
+      if (d.stage === "Won" || d.stage === "Lost") repo.deleteDeal(d.id);
+    }
+    const summary = repo.dashboard().summary;
+    expect(summary.winRate).toBeNull();
+    expect(summary.wonDeals).toBe(0);
+    expect(summary.lostDeals).toBe(0);
+  });
 });

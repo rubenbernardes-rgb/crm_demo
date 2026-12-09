@@ -83,6 +83,19 @@ export function Dashboard() {
         </Card>
         <Card>
           <CardHeader className="p-4 pb-0">
+            <CardTitle className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              Win rate
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-4 pt-1.5">
+            <div className="text-2xl font-bold tracking-tight tabular-nums text-brand-purpleInk">
+              {summary.winRate === null ? "—" : `${summary.winRate}%`}
+            </div>
+            <div className="mt-1 text-xs text-muted-foreground">of closed deals</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="p-4 pb-0">
             <CardTitle className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Won</CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-1.5">

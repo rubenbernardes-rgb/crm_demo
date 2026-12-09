@@ -531,13 +531,18 @@ export class Repo {
          FROM deals`
       )
       .get() as Row;
+    const wonDeals = Number(summaryRow.won_deals || 0);
+    const lostDeals = Number(summaryRow.lost_deals || 0);
+    const closed = wonDeals + lostDeals;
+    const winRate = closed > 0 ? Math.round((wonDeals / closed) * 100) : null;
     const summary = {
       openDeals: Number(summaryRow.open_deals || 0),
-      wonDeals: Number(summaryRow.won_deals || 0),
-      lostDeals: Number(summaryRow.lost_deals || 0),
+      wonDeals,
+      lostDeals,
       pipelineValue: toDollars(summaryRow.pipeline_value || 0),
       wonValue: toDollars(summaryRow.won_value || 0),
       overdueCount: overdueTasks.length,
+      winRate,
     };
 
     return { wonPerMonth: window, recentActivities, upcomingTasks, overdueTasks, summary };

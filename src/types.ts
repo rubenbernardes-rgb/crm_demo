@@ -125,6 +125,8 @@ export interface DashboardData {
     openDeals: number;
     wonDeals: number;
     lostDeals: number;
+    /** Percentage of closed deals that were won (integer 0–100), or null when there are no closed deals. */
+    winRate: number | null;
     pipelineValue: number;
     wonValue: number;
     overdueCount: number;
